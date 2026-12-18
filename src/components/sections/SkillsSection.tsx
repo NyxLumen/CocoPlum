@@ -11,11 +11,11 @@ export function SkillsSection() {
   const { scrollTo } = useLenis();
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const bgRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const zCounterRef = useRef(1);
+  const lastOriginRef = useRef<Record<string, { x: number; y: number }>>({});
+  const activeIdRef = useRef<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [origin, setOrigin] = useState<{ x: number; y: number }>({
-    x: 50,
-    y: 50,
-  });
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -67,42 +67,104 @@ export function SkillsSection() {
 
   const handleEnter = (id: string, e: MouseEvent<HTMLLIElement>) => {
     const stage = stageRef.current;
-    if (stage) {
-      const stageRect = stage.getBoundingClientRect();
-      const itemRect = e.currentTarget.getBoundingClientRect();
-      const cx =
-        ((itemRect.left + itemRect.width / 2 - stageRect.left) /
-          stageRect.width) *
-        100;
-      const cy =
-        ((itemRect.top + itemRect.height / 2 - stageRect.top) /
-          stageRect.height) *
-        100;
-      setOrigin({ x: cx, y: cy });
-    }
+    const targetBg = bgRefs.current[id];
+    if (!stage || !targetBg) return;
+
+    const stageRect = stage.getBoundingClientRect();
+    const itemRect = e.currentTarget.getBoundingClientRect();
+    const cx =
+      ((itemRect.left + itemRect.width / 2 - stageRect.left) /
+        stageRect.width) *
+      100;
+    const cy =
+      ((itemRect.top + itemRect.height / 2 - stageRect.top) /
+        stageRect.height) *
+      100;
+
+    lastOriginRef.current[id] = { x: cx, y: cy };
+    activeIdRef.current = id;
     setHoveredId(id);
+
+    // Always place the newly hovered image on top so transitions are
+    // symmetrical in every direction (1->2, 2->1, 2->3, 3->2, 1->3, etc.).
+    zCounterRef.current += 1;
+    targetBg.style.zIndex = String(zCounterRef.current);
+
+    gsap.killTweensOf(targetBg);
+    gsap.fromTo(
+      targetBg,
+      {
+        clipPath: `circle(0% at ${cx}% ${cy}%)`,
+        scale: 1.07,
+      },
+      {
+        clipPath: `circle(150% at ${cx}% ${cy}%)`,
+        scale: 1,
+        duration: 1.15,
+        ease: 'power3.inOut',
+        onComplete: () => {
+          // Once fully covered, collapse hidden layers beneath so closing
+          // later reveals the clean light canvas instead of a previous photo.
+          if (activeIdRef.current !== id) return;
+          Object.entries(bgRefs.current).forEach(([otherId, el]) => {
+            if (otherId !== id && el) {
+              gsap.killTweensOf(el);
+              gsap.set(el, {
+                clipPath: 'circle(0% at 50% 50%)',
+                scale: 1.07,
+              });
+            }
+          });
+        },
+      },
+    );
+  };
+
+  const handleLeaveList = () => {
+    const closingId = activeIdRef.current;
+    activeIdRef.current = null;
+    setHoveredId(null);
+
+    if (!closingId) return;
+    const closingBg = bgRefs.current[closingId];
+    if (!closingBg) return;
+
+    const { x, y } = lastOriginRef.current[closingId] ?? { x: 50, y: 50 };
+
+    // Ensure no stale image peeks out underneath while closing.
+    Object.entries(bgRefs.current).forEach(([otherId, el]) => {
+      if (otherId !== closingId && el) {
+        gsap.killTweensOf(el);
+        gsap.set(el, {
+          clipPath: 'circle(0% at 50% 50%)',
+          scale: 1.07,
+        });
+      }
+    });
+
+    gsap.killTweensOf(closingBg);
+    gsap.to(closingBg, {
+      clipPath: `circle(0% at ${x}% ${y}%)`,
+      scale: 1.04,
+      duration: 0.85,
+      ease: 'power3.inOut',
+    });
   };
 
   return (
-    <section
-      id="skills"
-      ref={rootRef}
-      className="wedo"
-    >
-      <div ref={stageRef} className="wedo__stage">
-        <div
-          className="wedo__bg-layer"
-          style={
-            {
-              '--cx': `${origin.x}%`,
-              '--cy': `${origin.y}%`,
-            } as React.CSSProperties
-          }
-        >
+    <section id="skills" ref={rootRef} className="wedo">
+      <div
+        ref={stageRef}
+        className={`wedo__stage${hoveredId ? ' has-hover' : ''}`}
+      >
+        <div className="wedo__bg-layer">
           {SKILLS_DATA.items.map((item) => (
             <div
               key={item.id}
-              className={`wedo__bg${hoveredId === item.id ? ' is-active' : ''}`}
+              ref={(el) => {
+                bgRefs.current[item.id] = el;
+              }}
+              className="wedo__bg"
               style={{ backgroundImage: `url(${item.image})` }}
             />
           ))}
@@ -117,7 +179,7 @@ export function SkillsSection() {
 
           <ul
             className={`wedo__list${hoveredId ? ' has-hover' : ''}`}
-            onMouseLeave={() => setHoveredId(null)}
+            onMouseLeave={handleLeaveList}
           >
             {SKILLS_DATA.items.map((item) => (
               <li
