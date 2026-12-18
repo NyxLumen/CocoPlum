@@ -7,7 +7,7 @@ export function Footer() {
       <div className="footer__inner">
         <div className="footer__logos">
           <img
-            src="/media/logos/capezzone-white.svg"
+            src="/media/logos/capezzone-dark.svg"
             alt="Capezzone Architecture"
             className="footer__logo-main"
           />

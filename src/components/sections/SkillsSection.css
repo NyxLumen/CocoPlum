@@ -1,7 +1,7 @@
 .wedo {
   position: relative;
-  color: var(--white);
-  background: var(--black);
+  color: var(--ink);
+  background: var(--bg);
   overflow: hidden;
 }
 
@@ -39,7 +39,7 @@
 .wedo__veil {
   position: absolute;
   inset: 0;
-  background: #08080885;
+  background: rgba(244, 244, 242, 0.7);
   z-index: 1;
   pointer-events: none;
 }
@@ -80,11 +80,11 @@
   display: flex;
   flex-direction: column;
   width: clamp(260px, 28vw, 420px);
-  border-top: 1px solid var(--line-light);
+  border-top: 1px solid var(--line-dark);
 }
 
 .wedo__item {
-  border-bottom: 1px solid var(--line-light);
+  border-bottom: 1px solid var(--line-dark);
 }
 
 .wedo__link {
@@ -97,7 +97,7 @@
   font-weight: 300;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--white);
+  color: var(--ink);
   transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
 }
 

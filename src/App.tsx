@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { LenisProvider } from './lib/lenis';
-import { setupThemeTriggers } from './lib/scrollAnimations';
 import { Preloader } from './components/layout/Preloader';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -19,11 +18,6 @@ export function App() {
   useEffect(() => {
     document.body.classList.toggle('is-locked', !introDone);
   }, [introDone]);
-
-  useEffect(() => {
-    const cleanup = setupThemeTriggers();
-    return cleanup;
-  }, []);
 
   return (
     <LenisProvider locked={!introDone}>

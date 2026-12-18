@@ -88,8 +88,6 @@ export function SkillsSection() {
       id="skills"
       ref={rootRef}
       className="wedo"
-      data-theme="dark"
-      data-theme-start="top 92%"
     >
       <div ref={stageRef} className="wedo__stage">
         <div
@@ -150,7 +148,7 @@ export function SkillsSection() {
           <div className="wedo__cta-row">
             <a
               href={SKILLS_DATA.ctaHref}
-              className="pill pill--light"
+              className="pill pill--dark"
               onClick={(e) => {
                 e.preventDefault();
                 scrollTo(SKILLS_DATA.ctaHref);

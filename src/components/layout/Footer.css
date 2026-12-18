@@ -1,6 +1,6 @@
 .footer {
-  background: var(--black);
-  color: var(--grey-300);
+  background: var(--bg);
+  color: var(--fg-soft);
   padding-inline: var(--gutter);
   padding-bottom: clamp(24px, 3.2vw, 44px);
 }
@@ -11,7 +11,7 @@
   justify-content: space-between;
   gap: 24px;
   padding-top: clamp(24px, 3vw, 40px);
-  border-top: 1px solid var(--line-light);
+  border-top: 1px solid var(--line-dark);
 }
 
 .footer__logos {
@@ -29,6 +29,7 @@
   height: 16px;
   width: auto;
   opacity: 0.85;
+  filter: invert(1);
 }
 
 .footer__legal {
@@ -40,7 +41,7 @@
   font-size: 0.625rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--grey-300);
+  color: var(--fg-soft);
 }
 
 .footer__sep {

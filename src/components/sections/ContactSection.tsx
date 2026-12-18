@@ -35,8 +35,6 @@ export function ContactSection() {
       id="contact"
       ref={rootRef}
       className="contact"
-      data-theme="dark"
-      data-theme-start="top 92%"
     >
       <div className="contact__bg">
         <img
@@ -109,7 +107,7 @@ export function ContactSection() {
           <div className="contact__col-cta">
             <a
               href={`mailto:${CONTACT_DATA.email}`}
-              className="pill pill--light"
+              className="pill pill--dark"
             >
               {CONTACT_DATA.buttonLabel}
             </a>

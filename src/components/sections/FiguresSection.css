@@ -1,7 +1,7 @@
 .figures {
   padding-block: var(--section);
   padding-inline: var(--gutter);
-  color: var(--white);
+  color: var(--ink);
 }
 
 .figures__head {
@@ -11,19 +11,19 @@
 
 .figures__chapeau {
   grid-column: 1 / span 3;
-  color: var(--grey-300);
+  color: var(--fg-soft);
   padding-top: 8px;
 }
 
 .figures__lead {
   grid-column: 5 / span 7;
-  color: var(--white);
+  color: var(--ink);
 }
 
 .figures__list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line-light);
+  border-top: 1px solid var(--line-dark);
 }
 
 .figure {
@@ -32,7 +32,7 @@
 }
 
 .figure + .figure {
-  border-left: 1px solid var(--line-light);
+  border-left: 1px solid var(--line-dark);
   padding-left: clamp(20px, 3vw, 48px);
 }
 
@@ -81,24 +81,24 @@
   font-family: var(--font-ui);
   font-size: clamp(0.875rem, 1.1vw, 1.125rem);
   font-weight: 300;
-  color: var(--grey-300);
+  color: var(--fg-soft);
 }
 
 .figure__rule {
   height: 1px;
-  background: var(--line-light);
+  background: var(--line-dark);
   transform-origin: left center;
   transform: scaleX(0);
   margin-bottom: 18px;
 }
 
 .figure__label {
-  color: var(--white);
+  color: var(--ink);
   margin-bottom: 10px;
 }
 
 .figure__desc {
-  color: var(--grey-300);
+  color: var(--fg-soft);
   max-width: 34ch;
 }
 
@@ -123,7 +123,7 @@
 
   .figure + .figure {
     border-left: 0;
-    border-top: 1px solid var(--line-light);
+    border-top: 1px solid var(--line-dark);
     padding-left: 0;
   }
 }

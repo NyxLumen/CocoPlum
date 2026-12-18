@@ -84,8 +84,6 @@ export function FeaturedSection() {
       id="featured"
       ref={rootRef}
       className="featured"
-      data-theme="dark"
-      data-theme-start="top 92%"
     >
       <div className="grid-12 featured__intro">
         <div className="featured__intro-left">

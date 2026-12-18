@@ -56,8 +56,6 @@ export function FiguresSection() {
       id="figures"
       ref={rootRef}
       className="figures"
-      data-theme="dark"
-      data-theme-start="top 92%"
     >
       <div className="grid-12 figures__head">
         <p className="chapeau figures__chapeau">{KEY_FIGURES_DATA.chapeau}</p>
