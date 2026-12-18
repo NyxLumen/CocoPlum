@@ -4,6 +4,7 @@ import { Preloader } from './components/layout/Preloader';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { HeroSection } from './components/sections/HeroSection';
+import { BrandMarqueeSection } from './components/sections/BrandMarqueeSection';
 import { ManifestoSection } from './components/sections/ManifestoSection';
 import { FeaturedSection } from './components/sections/FeaturedSection';
 import { FiguresSection } from './components/sections/FiguresSection';
@@ -24,6 +25,7 @@ export function App() {
       <Header introDone={introDone} />
       <main>
         <HeroSection introDone={introDone} />
+        <BrandMarqueeSection />
         <ManifestoSection />
         <FeaturedSection />
         <FiguresSection />

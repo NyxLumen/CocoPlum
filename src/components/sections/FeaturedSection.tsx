@@ -110,24 +110,12 @@ export function FeaturedSection() {
 
         {FEATURED_PROJECTS.map((project) => (
           <article key={project.id} className="fslide">
-            {project.video ? (
-              <video
-                className="fslide__media"
-                src={project.video}
-                poster={project.image}
-                autoPlay
-                muted
-                loop
-                playsInline
-              />
-            ) : (
-              <img
-                src={project.image}
-                alt={project.title}
-                className="fslide__media"
-                loading="lazy"
-              />
-            )}
+            <img
+              src={project.image}
+              alt={project.title}
+              className="fslide__media"
+              loading="lazy"
+            />
             <div className="fslide__shade" />
 
             <div className="fslide__content">

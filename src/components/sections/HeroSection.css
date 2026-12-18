@@ -6,23 +6,103 @@
   overflow: hidden;
   display: flex;
   align-items: flex-end;
-  padding-bottom: clamp(32px, 5vh, 64px);
+  padding-bottom: clamp(44px, 6vh, 72px);
   padding-inline: var(--gutter);
   background: var(--black);
 }
 
 .hero__media {
   position: absolute;
-  inset: 0;
+  inset: -6% 0;
   z-index: 0;
+  isolation: isolate;
   overflow: hidden;
+  will-change: transform;
 }
 
-.hero__video {
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: clip-path;
+  backface-visibility: hidden;
+}
+
+.hero__slide-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transform: scale(1.03);
+  will-change: transform;
+}
+
+/* #4 Ambient warm daylight sweep */
+.hero__sunbeam {
+  position: absolute;
+  inset: -20%;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  background: radial-gradient(
+      ellipse 52% 44% at 22% 28%,
+      rgba(255, 240, 206, 0.34) 0%,
+      rgba(255, 232, 188, 0.12) 45%,
+      transparent 75%
+    ),
+    linear-gradient(
+      118deg,
+      transparent 28%,
+      rgba(255, 244, 218, 0.16) 48%,
+      transparent 68%
+    );
+  animation: heroSunbeam 14s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes heroSunbeam {
+  0% {
+    transform: translate(-6%, -4%) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(5%, 3%) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(11%, -2%) scale(1.02);
+    opacity: 0.78;
+  }
+}
+
+/* #5 Tactile 35mm film grain overlay */
+.hero__grain {
+  position: absolute;
+  inset: -10%;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: heroGrain 0.75s steps(2) infinite;
+}
+
+@keyframes heroGrain {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-1.5%, 1%);
+  }
+  50% {
+    transform: translate(1%, -1.5%);
+  }
+  75% {
+    transform: translate(-1%, -0.5%);
+  }
+  100% {
+    transform: translate(0.5%, 1.5%);
+  }
 }
 
 .hero__shade {
@@ -36,11 +116,12 @@
     #000000a8 100%
   );
   pointer-events: none;
+  z-index: 4;
 }
 
 .hero__content {
   position: relative;
-  z-index: 2;
+  z-index: 5;
   width: 100%;
   display: grid;
   grid-template-columns: 1fr auto;
@@ -61,7 +142,7 @@
   font-weight: 100;
   font-style: italic;
   text-transform: lowercase;
-  margin-right: 0.12em;
+  margin-right: 0.24em;
 }
 
 .hero__aside {
@@ -106,6 +187,48 @@
   }
 }
 
+/* Subtle slideshow progress hairlines at bottom edge */
+.hero__progress {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 18px;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.hero__progress-seg {
+  position: relative;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.hero__progress-seg span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--white);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.hero__progress-seg.is-active span {
+  animation: heroProgress 5.5s linear forwards;
+}
+
+@keyframes heroProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @media (max-width: 720px) {
   .hero__content {
     grid-template-columns: 1fr;
@@ -118,5 +241,17 @@
 
   .scrollcue {
     height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__sunbeam,
+  .hero__grain,
+  .hero__progress-seg.is-active span {
+    animation: none;
+  }
+
+  .hero__progress-seg.is-active span {
+    transform: scaleX(1);
   }
 }

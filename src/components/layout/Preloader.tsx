@@ -40,8 +40,8 @@ export function Preloader({ onComplete }: PreloaderProps) {
       aria-hidden={done}
     >
       <img
-        src="/media/logos/capezzone-white.svg"
-        alt="Capezzone Architecture"
+        src="/media/cocoplum/logo-white.png"
+        alt="Cocoplum Design Studio"
         className="intro__logo"
       />
       <button

@@ -1,0 +1,131 @@
+.brands {
+  background: var(--bg);
+  color: var(--fg);
+  padding-block: clamp(44px, 6vw, 76px);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.brands__head {
+  padding-inline: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.brands__chapeau {
+  color: var(--fg-soft);
+}
+
+.brands__subtitle {
+  max-width: 58ch;
+  font-size: var(--fs-body);
+  color: var(--fg-soft);
+}
+
+.brands__viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+}
+
+.brands__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.brands__group {
+  display: flex;
+  align-items: center;
+  gap: clamp(44px, 5.5vw, 84px);
+  padding-right: clamp(44px, 5.5vw, 84px);
+}
+
+.brands__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 70px;
+}
+
+.brands__logo {
+  height: 30px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  /* Preserve white knockout text (e.g. ibis, Radisson Blu) while keeping all logos monochrome */
+  filter: grayscale(1) contrast(1.12);
+  opacity: 0.74;
+  transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+.brands__logo:hover {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+/* Balance optical weight for square / padded SVG viewBoxes */
+.brands__logo--accor,
+.brands__logo--radisson,
+.brands__logo--westin {
+  height: 34px;
+}
+
+.brands__logo--ibis,
+.brands__logo--ihg {
+  height: 28px;
+}
+
+.brands__logo--holiday-inn {
+  height: 52px;
+  max-width: 180px;
+}
+
+.brands__logo--rixos {
+  height: 68px;
+  max-width: 220px;
+}
+
+.brands__logo--sheraton {
+  height: 58px;
+  max-width: 180px;
+}
+
+.brands__logo--wyndham {
+  height: 24px;
+}
+
+@media (max-width: 720px) {
+  .brands__logo {
+    height: 24px;
+    max-width: 112px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brands__track {
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+}

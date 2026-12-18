@@ -88,7 +88,7 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  width: clamp(260px, 28vw, 420px);
+  width: clamp(320px, 38vw, 560px);
   border-top: 1px solid var(--line-dark);
   transition: border-color 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -106,18 +106,45 @@
 .wedo__link {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 20px;
   padding-block: clamp(14px, 1.8vh, 22px);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.7vw, 2.85rem);
-  font-weight: 300;
-  letter-spacing: 0.04em;
+  font-size: clamp(1.45rem, 2.5vw, 2.65rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--ink);
   transition:
     color 0.7s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wedo__thumb {
+  width: clamp(78px, 7.6vw, 114px);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(56, 53, 44, 0.16);
+  transition:
+    border-color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wedo__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wedo__stage.has-hover .wedo__thumb {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.wedo__item.is-hovered .wedo__thumb img {
+  transform: scale(1.08);
 }
 
 .wedo__list.has-hover .wedo__link {
@@ -128,7 +155,7 @@
 .wedo__list.has-hover .wedo__item.is-hovered .wedo__link {
   color: var(--white);
   opacity: 1;
-  transform: scale(1.03);
+  transform: translateX(4px);
 }
 
 .wedo__cta-row {
@@ -151,7 +178,7 @@
   border-color: var(--white);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .wedo__inner {
     grid-template-columns: 1fr;
     justify-items: center;
@@ -165,6 +192,17 @@
   }
 
   .wedo__list {
-    width: min(86vw, 360px);
+    width: min(92vw, 480px);
+  }
+}
+
+@media (max-width: 520px) {
+  .wedo__link {
+    font-size: 1.25rem;
+    gap: 12px;
+  }
+
+  .wedo__thumb {
+    width: 72px;
   }
 }

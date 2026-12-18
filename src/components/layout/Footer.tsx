@@ -36,16 +36,9 @@ export function Footer() {
   const { scrollTo } = useLenis();
   const rootRef = useRef<HTMLElement>(null);
   const [lineInView, setLineInView] = useState(false);
-  const [wordmarkSvg, setWordmarkSvg] = useState<string>('');
   const [socialSvgs, setSocialSvgs] = useState<string[]>([]);
 
   useEffect(() => {
-    // Load exact extracted SVGs so currentColor inheritance works cleanly
-    fetch('/media/logos/mejuma-wordmark.svg')
-      .then((r) => r.text())
-      .then(setWordmarkSvg)
-      .catch(() => {});
-
     Promise.all(
       FOOTER_DATA.socials.map((s) =>
         fetch(s.icon)
@@ -94,7 +87,7 @@ export function Footer() {
           <div className="mejuma-footer__image-wrap">
             <img
               src={FOOTER_DATA.image}
-              alt="Mejuma Tuscany"
+              alt="Cocoplum Design Studio"
               className="mejuma-footer__img"
               loading="lazy"
             />
@@ -186,11 +179,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div
-          className="mejuma-footer__wordmark"
-          aria-label="mejuma tuscany"
-          dangerouslySetInnerHTML={{ __html: wordmarkSvg }}
-        />
+        <div className="mejuma-footer__wordmark" aria-label="Cocoplum Design Studio">
+          <span className="mejuma-footer__wm-main">cocoplum</span>
+          <span className="mejuma-footer__wm-sub">design studio</span>
+        </div>
 
         <div className="mejuma-footer__end">
           <h6>{FOOTER_DATA.locationYear}</h6>

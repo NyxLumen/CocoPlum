@@ -17,6 +17,14 @@ export function SkillsSection() {
   const activeIdRef = useRef<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
+  // Preload full-bleed backgrounds so the very first hover reveals instantly
+  useEffect(() => {
+    SKILLS_DATA.items.forEach((item) => {
+      const img = new Image();
+      img.src = item.image;
+    });
+  }, []);
+
   useEffect(() => {
     const ctx = gsap.context(() => {
       if (!stageRef.current) return;
@@ -197,7 +205,10 @@ export function SkillsSection() {
                     scrollTo(item.href);
                   }}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  <span className="wedo__thumb" aria-hidden="true">
+                    <img src={item.image} alt="" loading="eager" />
+                  </span>
                 </a>
               </li>
             ))}

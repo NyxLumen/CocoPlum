@@ -151,10 +151,10 @@ export function Header({ introDone }: HeaderProps) {
             <img
               src={
                 useDarkInk
-                  ? '/media/logos/capezzone-dark.svg'
-                  : '/media/logos/capezzone-white.svg'
+                  ? '/media/cocoplum/logo-dark.png'
+                  : '/media/cocoplum/logo-white.png'
               }
-              alt="Capezzone Architecture"
+              alt="Cocoplum Design Studio"
             />
           </a>
 
