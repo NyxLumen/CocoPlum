@@ -1,19 +1,12 @@
 /* ==========================================================================
    Mejuma Tuscany Footer
+   Uses centralized tokens from src/styles/tokens.css
    ========================================================================== */
 
 .mejuma-footer {
-  --mj-bg: #f1f1f1;
-  --mj-ink: #38352c;
-  --mj-yellow: #ffca4f;
-  --mj-dot: #e8b53d;
-  --mj-line: #c5beb4;
-  --mj-sans: "Golos Text", sans-serif;
-  --mj-serif: "Made Mirage", "Times New Roman", serif;
-
-  background-color: var(--mj-bg);
-  color: var(--mj-ink);
-  font-family: var(--mj-sans);
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-ui);
   padding-inline: 3rem;
 }
 
@@ -24,7 +17,7 @@
 .mejuma-footer__line {
   height: 1px;
   width: 0%;
-  background-color: var(--mj-line);
+  background-color: var(--line);
   transition: width 0.8s cubic-bezier(0.65, 0.05, 0, 1);
 }
 
@@ -73,9 +66,9 @@
   height: var(--button-040-height);
   padding: 0 1.25em;
   border-radius: 2.5em;
-  background-color: var(--mj-yellow);
-  color: var(--mj-ink);
-  font-family: var(--mj-sans);
+  background-color: var(--accent);
+  color: var(--fg);
+  font-family: var(--font-ui);
   font-size: 1rem;
   font-weight: 400;
   line-height: 1;
@@ -150,25 +143,25 @@
 }
 
 .mejuma-footer h6 {
-  font-family: var(--mj-sans);
+  font-family: var(--font-ui);
   font-size: 1.125rem;
   font-weight: 400;
   line-height: 1.2;
-  color: var(--mj-ink);
+  color: var(--fg);
   margin: 0;
 }
 
 .mejuma-footer__link-wrap {
   display: inline-flex;
   align-items: center;
-  color: var(--mj-ink);
+  color: var(--fg);
 }
 
 .mejuma-footer__hover-dot {
   width: 0;
   height: 0.75rem;
   border-radius: 50%;
-  background-color: var(--mj-dot);
+  background-color: var(--accent-dot);
   opacity: 0;
   transform: scale(0);
   margin-right: 0;
@@ -189,15 +182,15 @@
 }
 
 .mejuma-footer__link {
-  font-family: var(--mj-sans);
+  font-family: var(--font-ui);
   font-size: 1.5rem;
   font-weight: 400;
   line-height: 1.25;
-  color: var(--mj-ink);
+  color: var(--fg);
 }
 
 .mejuma-footer__link.is-huge {
-  font-family: var(--mj-serif);
+  font-family: var(--font-display);
   font-size: 2rem;
   line-height: 1;
 }
@@ -227,13 +220,13 @@
   justify-content: center;
   width: 24px;
   height: 24px;
-  color: var(--mj-ink);
+  color: var(--fg);
   transition: color 0.2s ease;
 }
 
 .mejuma-footer__social-link:hover,
 .mejuma-footer__social-link:focus-visible {
-  color: var(--mj-yellow);
+  color: var(--accent);
 }
 
 .mejuma-footer__social-link svg {
@@ -244,7 +237,7 @@
 /* Full-width wordmark */
 .mejuma-footer__wordmark {
   width: 100%;
-  color: var(--mj-ink);
+  color: var(--fg);
 }
 
 .mejuma-footer__wordmark svg {

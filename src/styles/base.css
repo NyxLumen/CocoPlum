@@ -19,20 +19,12 @@ html {
 
 body {
   font-family: var(--font-ui);
-  font-weight: 300;
+  font-weight: 400;
   font-size: var(--fs-body);
   line-height: 1.6;
   color: var(--fg);
   background-color: var(--bg);
   overflow-x: hidden;
-  transition: background-color 0.65s var(--ease-out), color 0.65s var(--ease-out);
-}
-
-body.theme-dark {
-  --bg: var(--black);
-  --fg: var(--white);
-  --fg-soft: var(--grey-300);
-  --line: var(--line-light);
 }
 
 body.is-locked {

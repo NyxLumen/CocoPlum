@@ -68,26 +68,28 @@
 }
 
 :root {
-  /* Colors */
+  /* Colors (Mejuma Tuscany palette, centralized for DX/AX) */
   --black: #0a0a0a;
-  --ink: #141414;
+  --ink: #38352c;
   --white: #fff;
-  --paper: #f4f4f2;
-  --grey-700: #4a4a4a;
-  --grey-500: #767676;
-  --grey-300: #b9b9b9;
-  --line-dark: hsla(0, 0%, 4%, 0.16);
+  --paper: #f1f1f1;
+  --grey-700: #5c574a;
+  --grey-500: #7c7568;
+  --grey-300: #c5beb4;
+  --line-dark: #c5beb4;
   --line-light: hsla(0, 0%, 100%, 0.22);
+  --accent: #ffca4f;
+  --accent-dot: #e8b53d;
 
-  /* Active theme surface tokens (toggled via body.theme-dark) */
+  /* Active surface tokens */
   --bg: var(--paper);
   --fg: var(--ink);
   --fg-soft: var(--grey-700);
   --line: var(--line-dark);
 
   /* Typography */
-  --font-display: "Ivy Mode", "Cormorant Garamond", "Times New Roman", serif;
-  --font-ui: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Made Mirage", "Times New Roman", serif;
+  --font-ui: "Golos Text", "Helvetica Neue", Arial, sans-serif;
 
   --scale-title: 0.75;
   --scale-text: 0.9;
