@@ -10,7 +10,6 @@ import { FiguresSection } from './components/sections/FiguresSection';
 import { SkillsSection } from './components/sections/SkillsSection';
 import { QuoteSection } from './components/sections/QuoteSection';
 import { InstagramSection } from './components/sections/InstagramSection';
-import { ContactSection } from './components/sections/ContactSection';
 
 export function App() {
   const [introDone, setIntroDone] = useState(false);
@@ -31,7 +30,6 @@ export function App() {
         <SkillsSection />
         <QuoteSection />
         <InstagramSection />
-        <ContactSection />
       </main>
       <Footer />
     </LenisProvider>

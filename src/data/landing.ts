@@ -38,12 +38,6 @@ export interface InstagramPost {
   href: string;
 }
 
-export interface OfficeLocation {
-  title: string;
-  addressLine1: string;
-  addressLine2: string;
-}
-
 export const NAV_ITEMS: NavItem[] = [
   { label: 'AGENCY', href: '#manifesto' },
   { label: 'PROJECTS', href: '#featured' },
@@ -231,37 +225,41 @@ export const INSTAGRAM_DATA = {
   ] satisfies InstagramPost[],
 };
 
-export const CONTACT_DATA = {
-  coverImage: '/media/images/footer-cover.webp',
-  chapeau: 'CONTACT',
-  ctaPrefix: 'Let’s',
-  ctaItalic: 'talk',
-  email: 'welcome@capezzonearchitecture.com',
-  phone: '+33 (0)4 79 40 08 80',
-  phoneHref: 'tel:+33479400880',
-  intro:
-    'Hotels, chalets, villas, resorts, boutiques: tell us about your project and its location. We answer every request personally.',
-  headquarters: {
-    title: 'ANNECY OFFICE',
-    addressLine1: '110 impasse du Bois,',
-    addressLine2: '74210 Doussard, France',
-  } satisfies OfficeLocation,
-  studios: [
-    {
-      title: 'VAL D’ISÈRE OFFICE',
-      addressLine1: '143 avenue du Prariond,',
-      addressLine2: '73150 Val-d’Isère, France',
-    },
-    {
-      title: 'COURCHEVEL OFFICE',
-      addressLine1: '238 rue des Clarines,',
-      addressLine2: '73120 Courchevel, France',
-    },
-  ] satisfies OfficeLocation[],
-  buttonLabel: 'WRITE TO US',
-};
-
 export const FOOTER_DATA = {
-  copyright: 'COPYRIGHT © 2026 CREATIVE ALTITUDE X CAPEZZONE ARCHITECTURE',
-  legalLabel: 'TERMS & PRIVACY POLICY',
+  image: '/media/images/footer-mejuma.avif',
+  ctaLabel: 'Read our story',
+  ctaHref: '#manifesto',
+  links: [
+    { label: 'Turnkey solutions', href: '#skills' },
+    { label: 'Properties', href: '#featured' },
+    { label: 'Our proces', href: '#figures' },
+    { label: 'Tuscany', href: '#manifesto' },
+    { label: 'About', href: '#manifesto' },
+    { label: 'Contact', href: '#contact' },
+  ],
+  phone: '+39 333 432 36 44',
+  phoneHref: 'tel:+393334323644',
+  email: 'info@mejuma-tuscany.com',
+  socials: [
+    {
+      name: 'Instagram',
+      href: 'https://www.instagram.com/mejuma.tuscany/',
+      icon: '/media/logos/social-0.svg',
+    },
+    {
+      name: 'LinkedIn',
+      href: 'https://www.linkedin.com/company/mejuma-tuscany/',
+      icon: '/media/logos/social-1.svg',
+    },
+    {
+      name: 'Facebook',
+      href: 'https://www.facebook.com/mejuma.tuscany',
+      icon: '/media/logos/social-2.svg',
+    },
+  ],
+  locationYear: 'Tuscany, 2026',
+  legalLinks: [
+    { label: 'Privacy policy', href: '#contact' },
+    { label: 'Legal notice', href: '#contact' },
+  ],
 };
