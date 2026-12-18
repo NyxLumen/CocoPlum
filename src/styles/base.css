@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Base Reset, Theme Switching, Typography & Shared Primitives
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background: var(--paper);
+}
+
+body {
+  font-family: var(--font-ui);
+  font-weight: 300;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--fg);
+  background-color: var(--bg);
+  overflow-x: hidden;
+  transition: background-color 0.65s var(--ease-out), color 0.65s var(--ease-out);
+}
+
+body.theme-dark {
+  --bg: var(--black);
+  --fg: var(--white);
+  --fg-soft: var(--grey-300);
+  --line: var(--line-light);
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  color: inherit;
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Container & Grid Helpers */
+.wrap {
+  width: 100%;
+  padding-inline: var(--gutter);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: clamp(16px, 2vw, 32px);
+}
+
+/* Shared Typography Primitives */
+.chapeau {
+  font-family: var(--font-ui);
+  font-size: var(--fs-cap);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.title-caps {
+  font-family: var(--font-display);
+  font-weight: 300;
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: 0.015em;
+}
+
+.lead {
+  font-family: var(--font-display);
+  font-size: var(--fs-lead);
+  font-weight: 300;
+  line-height: 1.32;
+}
+
+.body-copy {
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--fg-soft);
+}
+
+/* Masked Line Reveal */
+.line {
+  display: block;
+  overflow: hidden;
+}
+
+.line > span {
+  display: block;
+  will-change: transform;
+}
+
+/* Underline Sweep Link (.ulink) */
+.ulink {
+  position: relative;
+  display: inline-block;
+}
+
+.ulink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.ulink:hover::after,
+.ulink:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Pill Button (.pill) */
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding-inline: 28px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-cap);
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  white-space: nowrap;
+  transition: color 0.45s var(--ease-out), border-color 0.45s var(--ease-out);
+}
+
+.pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.5s var(--ease-out);
+  z-index: -1;
+}
+
+.pill:hover::before,
+.pill:focus-visible::before {
+  transform: translateY(0);
+}
+
+.pill--dark {
+  color: var(--ink);
+  border: 1px solid var(--line-dark);
+}
+
+.pill--dark::before {
+  background: var(--ink);
+}
+
+.pill--dark:hover,
+.pill--dark:focus-visible {
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+.pill--light {
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.pill--light::before {
+  background: var(--white);
+}
+
+.pill--light:hover,
+.pill--light:focus-visible {
+  color: var(--ink);
+  border-color: var(--white);
+}
+
+.pill--auto {
+  color: var(--fg);
+  border: 1px solid var(--line);
+}
+
+.pill--auto::before {
+  background: var(--fg);
+}
+
+.pill--auto:hover,
+.pill--auto:focus-visible {
+  color: var(--bg);
+  border-color: var(--fg);
+}

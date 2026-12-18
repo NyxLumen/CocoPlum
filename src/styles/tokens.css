@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Font Faces & Design Tokens
+   Centralized for DX/AX: swap tokens here when adapting for the client.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Ivy Mode";
+  src: url("/fonts/IvyMode-Thin.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ivy Mode";
+  src: url("/fonts/IvyMode-ThinItalic.woff2") format("woff2");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ivy Mode";
+  src: url("/fonts/IvyMode-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ivy Mode";
+  src: url("/fonts/IvyMode-LightItalic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("/fonts/Poppins-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Colors */
+  --black: #0a0a0a;
+  --ink: #141414;
+  --white: #fff;
+  --paper: #f4f4f2;
+  --grey-700: #4a4a4a;
+  --grey-500: #767676;
+  --grey-300: #b9b9b9;
+  --line-dark: hsla(0, 0%, 4%, 0.16);
+  --line-light: hsla(0, 0%, 100%, 0.22);
+
+  /* Active theme surface tokens (toggled via body.theme-dark) */
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-soft: var(--grey-700);
+  --line: var(--line-dark);
+
+  /* Typography */
+  --font-display: "Ivy Mode", "Cormorant Garamond", "Times New Roman", serif;
+  --font-ui: "Poppins", "Helvetica Neue", Arial, sans-serif;
+
+  --scale-title: 0.75;
+  --scale-text: 0.9;
+
+  --fs-mega: calc(clamp(3.2rem, 10vw, 12rem) * var(--scale-title));
+  --fs-display: calc(clamp(2.7rem, 8.46vw, 9.9rem) * var(--scale-title));
+  --fs-manifesto: calc(clamp(2.6rem, 7.8vw, 9.5rem) * var(--scale-title));
+  --fs-h1: calc(clamp(2.75rem, 7.2vw, 8.5rem) * var(--scale-title));
+  --fs-h2: calc(clamp(2rem, 4.2vw, 4.5rem) * var(--scale-title));
+  --fs-h3: calc(clamp(1.5rem, 2.3vw, 2.4rem) * var(--scale-title));
+  --fs-lead: calc(clamp(1.35rem, 2.1vw, 2.2rem) * var(--scale-title));
+  --fs-body: calc(clamp(0.9375rem, 0.35vw + 0.85rem, 1.0625rem) * var(--scale-text));
+  --fs-cap: 0.6875rem;
+
+  /* Layout & Rhythm */
+  --gutter: clamp(20px, 4.2vw, 72px);
+  --section: clamp(96px, 13vw, 230px);
+  --header-h: 84px;
+
+  /* Easing */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --header-h: 68px;
+  }
+}
