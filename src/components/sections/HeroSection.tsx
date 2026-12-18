@@ -34,7 +34,12 @@ export function HeroSection({ introDone }: HeroSectionProps) {
   }, [introDone]);
 
   return (
-    <section id="hero" ref={rootRef} className="hero">
+    <section
+      id="hero"
+      ref={rootRef}
+      className="hero"
+      data-header-tone="light"
+    >
       <div className="hero__media">
         <video
           className="hero__video"

@@ -96,7 +96,11 @@ export function FeaturedSection() {
         </p>
       </div>
 
-      <div ref={stageRef} className="featured__stage">
+      <div
+        ref={stageRef}
+        className="featured__stage"
+        data-header-tone="light"
+      >
         <div className="featured__hud">
           <span className="featured__counter">{formattedCounter}</span>
           <div className="featured__bar">

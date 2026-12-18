@@ -44,7 +44,7 @@ export function QuoteSection() {
   }, []);
 
   return (
-    <section ref={rootRef} className="quote">
+    <section ref={rootRef} className="quote" data-header-tone="light">
       <div className="quote__media">
         <img
           src={QUOTE_DATA.image}
